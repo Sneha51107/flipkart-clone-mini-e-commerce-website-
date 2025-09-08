@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+            display: flex;
+       justify-content: center;
+    }
+    .loginbox{
+        border: 2px solid black;
+        height: auto;
+        width: 400px;
+        padding: 20px;
+    
+    }
+    input
+    {
+        display: block;
+        margin-bottom: 12px;
+        padding: 8px;
+        width: 90%;
+       box-sizing: border-box;
+    }
+</style>
+<body>
+    <div class="loginbox">
+        <h2>Login</h2>
+        <input type="email" placeholder="Enter your email" id="email">
+         <input type="password" placeholder="Enter your password" id="password">
+         <button onclick="login()">Login</button>
+         <p id="message" style="color: red;"></p>
+    </div>
+    <script>
+        function login(){
+         let email=document.getElementById("email").value;
+        let password=document.getElementById("password").value;
+
+        let saveduser=JSON.parse(localStorage.getItem("user"));
+        if(saveduser && email==saveduser.email&&password==saveduser.password)
+    {
+document.getElementById("message").style.color="green";
+document.getElementById("message").innerText="Login sucessfully";
+
+window.location.href="index.html";}
+else{
+    document.getElementById("message").innerText="incorrect ";
+
+}
+    }
+    function loginUser(e) {
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let matchedUser = users.find(user => user.email === email && user.password === password);
+
+    if (matchedUser) {
+        // fake token save
+        localStorage.setItem("isLoggedIn", true);
+
+        // redirect to homepage
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid email or password");
+    }
+}
+    </script>
+</body>
+</html>

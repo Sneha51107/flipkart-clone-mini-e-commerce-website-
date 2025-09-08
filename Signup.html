@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+            display: flex;
+       justify-content: center;
+    }
+    .signupbox{
+        border: 2px solid black;
+        height: auto;
+        width: 400px;
+        padding: 20px;
+    
+    }
+    input
+    {
+        display: block;
+        margin-bottom: 12px;
+        padding: 8px;
+        width: 90%;
+       box-sizing: border-box;
+    }
+</style>
+<body>
+    <div class="signupbox">
+        <h2>Create Account</h2>
+        
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <input type="text" id="email" placeholder="Enter your email">
+        
+        <input type="password" id="password" placeholder="Enter your password"><br>
+        <button onclick="signup()">Sign up</button>
+    </div>
+    <script>
+
+    function signup(){
+        const name=document.getElementById("name").value;
+        const email=document.getElementById("email").value;
+        const password=document.getElementById("password").value;
+       
+        if (!name|| !email|| !password){
+            alert("please fill all fields");
+            return;
+        }
+        const user= {name,email,password};
+        localStorage.setItem("user", JSON.stringify(user));
+        alert("Signp sccessfull! Now login.");
+        window.location.href="login.html";
+    }
+</script>
+</body>
+
+</html>
