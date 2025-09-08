@@ -35,3 +35,4 @@ It is a simple mini e-commerce website where users can sign up, log in, view pro
 ---
 
 ## 📂 Live Demo
+https://sneha51107.github.io/flipkart-clone-mini-e-commerce-website-/
